@@ -5,5 +5,11 @@
         width: 90% !important;
         max-width: 1600px !important;
         margin: 0px auto !important;
+        padding-block: 1rem;
+    }
+
+    .wc-block-components-sidebar {
+        top: calc(120px + 1rem) !important;
     }
 }
+
