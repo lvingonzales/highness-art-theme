@@ -1519,7 +1519,7 @@ li.product .inner-container .woocommerce-LoopProduct-link.woocommerce-loop-produ
     align-items: center !important;
   }
   .product-single .images {
-    max-width: 650px;
+    max-width: 650px !important;
   }
   div.product-single div#product-info-container div.product-info {
     width: 100%;
