@@ -96,7 +96,9 @@ do_action('woocommerce_before_cart'); ?>
 								<p>
 									<?php
 									$terms = get_the_terms($_product->get_id(), 'authors');
-									echo esc_html($terms[0]->name);
+									if ( $terms && ! is_wp_error( $terms ) ) {
+    									echo esc_html( $terms[0]->name );
+									}
 									?>
 								</p>
 							</div>
@@ -127,7 +129,7 @@ do_action('woocommerce_before_cart'); ?>
 					</div>
 					<div class="product-price" data-title="<?php esc_attr_e('Price', 'woocommerce'); ?>">
 						<?php
-						echo apply_filters('woocommerce_cart_item_price', WC()->cart->get_product_price($_product), $cart_item, $cart_item_key); // PHPCS: XSS ok.
+						echo apply_filters( 'woocommerce_cart_item_subtotal', WC()->cart->get_product_subtotal( $_product, $cart_item['quantity'] ), $cart_item, $cart_item_key ); // PHPCS: XSS ok. // PHPCS: XSS ok.
 						?>
 					</div>
 				</div>
@@ -141,16 +143,16 @@ do_action('woocommerce_before_cart'); ?>
 		<div class="coupon">
 			<input type="text" name="coupon_code" class="input-text" id="coupon_code" value=""
 				placeholder="<?php esc_attr_e('Coupon code', 'woocommerce'); ?>" />
-			<div class="columns">
-				<div class="col">
-					<button type="submit" class="button" name="apply_coupon"
-						value="<?php esc_attr_e('Apply coupon', 'woocommerce'); ?>"><?php esc_attr_e('Apply coupon', 'woocommerce'); ?></button>
-					<?php do_action('woocommerce_cart_coupon'); ?>
-				</div>
+			<div class="columns" style="display: flex; flex-direction: column-reverse;">
 				<div class="col">
 					<!-- UPDATE CART -->
 					<button type="submit" class="button" name="update_cart"
 						value="<?php esc_attr_e('Update cart', 'woocommerce'); ?>"><?php esc_html_e('Update cart', 'woocommerce'); ?></button>
+				</div>
+				<div class="col">
+					<button type="submit" class="button" name="apply_coupon"
+						value="<?php esc_attr_e('Apply coupon', 'woocommerce'); ?>"><?php esc_attr_e('Apply coupon', 'woocommerce'); ?></button>
+					<?php do_action('woocommerce_cart_coupon'); ?>
 				</div>
 			</div>
 		</div>
@@ -219,6 +221,7 @@ do_action('woocommerce_before_cart'); ?>
 			<?php do_action('woocommerce_cart_totals_after_order_total'); ?>
 		</div>
 	</div>
+	<?php wp_nonce_field( 'woocommerce-cart', 'woocommerce-cart-nonce' ); ?>
 	<div class="add-to-cart-wrap">
 		<?php do_action('woocommerce_after_cart_contents'); ?>
 

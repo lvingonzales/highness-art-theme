@@ -62,9 +62,10 @@ if ( post_password_required() ) {
 			 */
 			?>
 			<?php do_action( 'highness_before_product_summary' ); ?>
+			<div><a style="text-decoration: underline;" href="<?php echo esc_url(home_url('/bulk-and-commercial-inquires/')) ?>">Click here for bulk orders.</a></div>
+			<div>Please refer to our <a style="text-decoration: underline;" href="<?php echo esc_url(home_url('/shipping-and-returns-policy/')) ?>">Shipping and Returns Policy</a> prior to purchase.</div>
 		</div>
 	</div>
-
 	<div class="summary entry-summary">
 		<?php
 		/**

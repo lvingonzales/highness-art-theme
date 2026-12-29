@@ -2,14 +2,29 @@
 
 @media only screen and (min-width: 0em) {
     .wp-block-woocommerce-checkout {
-        width: 90% !important;
-        max-width: 1600px !important;
-        margin: 0px auto !important;
-        padding-block: 1rem;
+        
     }
+
+    
+}
+
+.wp-block-woocommerce-checkout {
+    width: 90% !important;
+    max-width: 1600px !important;
+    margin: 0px auto !important;
+    padding-block: 1rem;
+
+
 
     .wc-block-components-sidebar {
         top: calc(120px + 1rem) !important;
     }
-}
 
+    .wc-block-components-product-name {
+        font-size: 0.875rem !important;
+    }
+
+    .wc-block-cart-item__total-price-and-sale-badge-wrapper {
+        font-size: 1rem !important;
+    }
+}
